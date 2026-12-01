@@ -241,6 +241,8 @@
           <button class="btn category-btn" onclick="verCategoria('compartir', this)">Para Compartir</button>
           <button class="btn category-btn" onclick="verCategoria('bebidas', this)">Bebidas</button>
           <button class="btn category-btn" onclick="verCategoria('extras', this)">Extras</button>
+          <button class="btn category-btn" onclick="verCategoria('especiales', this)">Especiales</button>
+          <button class="btn category-btn" onclick="verCategoria('combos', this)">Combos</button>
         </div>
 
         <div id="contenedor-menu" class="row row-cols-1 row-cols-sm-2 row-cols-md-3 g-3"></div>
@@ -507,31 +509,3 @@
         { "Métrica": "Total Comandas Atendidas", "Valor": historial.length },
         { "Métrica": "Efectivo", "Valor": `S/ ${resumenPagos.Efectivo.toFixed(2)}` },
         { "Métrica": "Yape", "Valor": `S/ ${resumenPagos.Yape.toFixed(2)}` },
-        { "Métrica": "Plin", "Valor": `S/ ${resumenPagos.Plin.toFixed(2)}` },
-        { "Métrica": "Tarjeta", "Valor": `S/ ${resumenPagos.Tarjeta.toFixed(2)}` }
-      ];
-
-      // Hoja 2: Conteo de Platos
-      const datosPlatos = Object.keys(resumenPlatos).map(nombre => ({
-        "Plato / Producto": nombre,
-        "Cantidad Vendida": resumenPlatos[nombre].cantidad,
-        "Total Recaudado (S/)": resumenPlatos[nombre].subtotal.toFixed(2)
-      })).sort((a, b) => b["Cantidad Vendida"] - a["Cantidad Vendida"]);
-
-      // Construcción del libro
-      const wb = XLSX.utils.book_new();
-      const wsResumen = XLSX.utils.json_to_sheet(datosResumen);
-      const wsPlatos = XLSX.utils.json_to_sheet(datosPlatos);
-      const wsDetalle = XLSX.utils.json_to_sheet(detalleFilas);
-
-      XLSX.utils.book_append_sheet(wb, wsResumen, "Resumen Cierre");
-      XLSX.utils.book_append_sheet(wb, wsPlatos, "Platos Vendidos");
-      XLSX.utils.book_append_sheet(wb, wsDetalle, "Detalle Comandas");
-
-      // Descargar archivo
-      const fecha = new Date().toISOString().split('T')[0];
-      XLSX.writeFile(wb, `Cierre_Caja_ANITA_WOK_${fecha}.xlsx`);
-    }
-  </script>
-</body>
-</html>
