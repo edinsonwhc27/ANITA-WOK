@@ -10,9 +10,9 @@ let textoBusqueda = '';
 let categoriaActual = 'chifa';
 let pedido = [];
 
-// Base de datos de productos (51 Productos)
+// Base de datos de productos
 const productos = [
-// 1. CHIFA Y CRIOLLO
+  // 1. CHIFA Y CRIOLLO
   { id: 1, cat: 'chifa', nombre: 'Chaufa de Pollo', mesa: 14.00, llevar: 14.50, desc: 'Arroz salteado al wok, trozos de pollo, huevo, sillao y cebollita china.', img: 'https://cdn.blog.paulinacocina.net/wp-content/uploads/2021/12/arroz-chaufa-peruano-receta.jpg' },
   { id: 2, cat: 'chifa', nombre: 'Aeropuerto de Pollo', mesa: 14.00, llevar: 14.50, desc: 'Mezcla de arroz chaufa, fideo frito al wok, pollo y frijolito chino.', img: 'https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcRJawZvEG8_kKwAvSzH9p949H4oUV6W0dJA4qBX4wd9-h2v5uq_CZ7p4VKB&s=10' },
   { id: 3, cat: 'chifa', nombre: 'Aeropuerto de Chancho', mesa: 15.00, llevar: 15.50, desc: 'Chaufa, fideo salteado, trozos de chancho asado char siu y frijolito chino.', img: 'https://www.renacerelpunto.com/wp-content/uploads/2024/09/AEROPUERTO-CON-CHANCHO.jpg' },
@@ -94,6 +94,7 @@ const productos = [
   { id: 63, cat: 'combos', nombre: 'Combo Compartido Oro', mesa: 26.00, llevar: 26.50, desc: '1 Compartido a elección + 1 Mimpao pequeño + 1 Gaseosa Oro 1L.', img: 'https://images.unsplash.com/photo-1603133872878-684f208fb84b?q=80&w=400&auto=format&fit=crop' },
   { id: 64, cat: 'combos', nombre: 'Combo Clásico Chaufa + Sopa Wantán', mesa: 25.00, llevar: 25.50, desc: '1 Chaufa de Pollo + 1 Sopa Wantán + 1 Gaseosa Oro 1L.', img: 'https://images.unsplash.com/photo-1547592180-85f173990554?q=80&w=400&auto=format&fit=crop' }
 ];
+
 function renderMenu() {
   const contenedor = document.getElementById('contenedor-menu');
   if (!contenedor) return;
