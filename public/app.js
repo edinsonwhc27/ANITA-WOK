@@ -12,7 +12,7 @@ let pedido = [];
 
 // Base de datos de productos (51 Productos)
 const productos = [
-  // 1. CHIFA Y CRIOLLO
+// 1. CHIFA Y CRIOLLO
   { id: 1, cat: 'chifa', nombre: 'Chaufa de Pollo', mesa: 14.00, llevar: 14.50, desc: 'Arroz salteado al wok, trozos de pollo, huevo, sillao y cebollita china.', img: 'https://cdn.blog.paulinacocina.net/wp-content/uploads/2021/12/arroz-chaufa-peruano-receta.jpg' },
   { id: 2, cat: 'chifa', nombre: 'Aeropuerto de Pollo', mesa: 14.00, llevar: 14.50, desc: 'Mezcla de arroz chaufa, fideo frito al wok, pollo y frijolito chino.', img: 'https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcRJawZvEG8_kKwAvSzH9p949H4oUV6W0dJA4qBX4wd9-h2v5uq_CZ7p4VKB&s=10' },
   { id: 3, cat: 'chifa', nombre: 'Aeropuerto de Chancho', mesa: 15.00, llevar: 15.50, desc: 'Chaufa, fideo salteado, trozos de chancho asado char siu y frijolito chino.', img: 'https://www.renacerelpunto.com/wp-content/uploads/2024/09/AEROPUERTO-CON-CHANCHO.jpg' },
@@ -36,6 +36,8 @@ const productos = [
   { id: 21, cat: 'chifa', nombre: 'Caldo con Presa', mesa: 12.00, llevar: 12.00, desc: 'Caldo concentrado reconfortante servido con una presa entera de pollo.', img: 'https://images.unsplash.com/photo-1547592180-85f173990554?q=80&w=400&auto=format&fit=crop' },
   { id: 22, cat: 'chifa', nombre: 'Mostrito', mesa: 16.50, llevar: 17.00, desc: 'Combinado contundente de arroz chaufa, papas fritas crocantes y pollo broaster.', img: 'https://images.unsplash.com/photo-1562967914-608f82629710?q=80&w=400&auto=format&fit=crop' },
   { id: 23, cat: 'chifa', nombre: 'Broaster', mesa: 13.00, llevar: 13.00, desc: 'Presa de pollo crujiente estilo broaster servido con papas fritas amarrillas.', img: 'https://images.unsplash.com/photo-1562967914-608f82629710?q=80&w=400&auto=format&fit=crop' },
+  { id: 53, cat: 'chifa', nombre: 'Chaufa con Tortilla', mesa: 18.00, llevar: 18.00, desc: 'Arroz chaufa salteado al wok acompañado de tortilla.', img: 'https://images.unsplash.com/photo-1603133872878-684f208fb84b?q=80&w=400&auto=format&fit=crop' },
+  { id: 54, cat: 'chifa', nombre: 'Aeropuerto con Tortilla', mesa: 18.00, llevar: 18.00, desc: 'Aeropuerto salteado al wok acompañado de tortilla.', img: 'https://images.unsplash.com/photo-1512058564366-18510be2db19?q=80&w=400&auto=format&fit=crop' },
 
   // 2. COMPARTIDOS
   { id: 24, cat: 'compartir', nombre: 'Chaufa de Pollo (Compartir)', mesa: 20.00, llevar: 20.00, desc: 'Porción familiar de arroz chaufa con abundante pollo y tortilla de huevo.', img: 'https://images.unsplash.com/photo-1603133872878-684f208fb84b?q=80&w=400&auto=format&fit=crop' },
@@ -48,13 +50,13 @@ const productos = [
   { id: 50, cat: 'compartir', nombre: '8 Will (Compartir)', mesa: 20.00, llevar: 20.00, desc: 'Bandeja gigante para compartir de combinado salteado con tres carnes: pollo, carne de res y cecina ahumada.', img: 'https://images.unsplash.com/photo-1512058564366-18510be2db19?q=80&w=400&auto=format&fit=crop' },
 
   // 3. BEBIDAS
-  { id: 30, cat: 'bebidas', nombre: 'Chicha 1L', mesa: 8.00, llevar: 8.00, desc: 'Jarra de chicha morada artesanal heladita con toques de piña y limón.', img: 'https://tofuu.getjusto.com/orioneat-local/resized2/Dq2a9m4rfFWNFDPuP-2400-x.webp' },
-  { id: 31, cat: 'bebidas', nombre: 'Chicha 1/2 L', mesa: 4.00, llevar: 4.00, desc: 'Medio litro de chicha morada artesanal muy helada.', img: 'https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcQ9T1qiLe8pWLGu8p51FZhs3WRfQRdKFBiUs7UY7PocH1gO_XQSGVS5TuA&s=10' },
-  { id: 32, cat: 'bebidas', nombre: 'Maracuyá 1L', mesa: 8.00, llevar: 8.00, desc: 'Refresco natural de pura pulpa de maracuyá helada de 1 Litro.', img: 'https://89acebichados.pe/55-large_default/1l-refresco-de-maracuya.jpg' },
-  { id: 33, cat: 'bebidas', nombre: 'Maracuyá 1/2 L', mesa: 4.00, llevar: 4.00, desc: 'Medio litro de refresco natural de maracuyá helado.', img: 'https://brasaycarbon.pe/wp-content/uploads/2020/12/bebida-limonada.jpg' },
+  { id: 30, cat: 'bebidas', nombre: 'Chicha 1L', mesa: 10.00, llevar: 10.00, desc: 'Jarra de chicha morada artesanal heladita con toques de piña y limón.', img: 'https://tofuu.getjusto.com/orioneat-local/resized2/Dq2a9m4rfFWNFDPuP-2400-x.webp' },
+  { id: 31, cat: 'bebidas', nombre: 'Chicha 1/2 L', mesa: 5.00, llevar: 5.00, desc: 'Medio litro de chicha morada artesanal muy helada.', img: 'https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcQ9T1qiLe8pWLGu8p51FZhs3WRfQRdKFBiUs7UY7PocH1gO_XQSGVS5TuA&s=10' },
+  { id: 32, cat: 'bebidas', nombre: 'Maracuyá 1L', mesa: 10.00, llevar: 10.00, desc: 'Refresco natural de pura pulpa de maracuyá helada de 1 Litro.', img: 'https://89acebichados.pe/55-large_default/1l-refresco-de-maracuya.jpg' },
+  { id: 33, cat: 'bebidas', nombre: 'Maracuyá 1/2 L', mesa: 5.00, llevar: 5.00, desc: 'Medio litro de refresco natural de maracuyá helado.', img: 'https://brasaycarbon.pe/wp-content/uploads/2020/12/bebida-limonada.jpg' },
   { id: 34, cat: 'bebidas', nombre: 'Gaseosa Personal', mesa: 3.00, llevar: 3.00, desc: 'Gaseosa personal helada a elección (Inca Kola / Coca Cola).', img: 'https://www.luchoschiken.com/wp-content/uploads/2025/02/personal-gas-450x450.jpg' },
   { id: 35, cat: 'bebidas', nombre: 'Gaseosa 1/2 L', mesa: 5.00, llevar: 5.00, desc: 'Botella de gaseosa de 500ml heladita.', img: 'https://www.luchoschiken.com/wp-content/uploads/2025/02/472001034_10160486343646297_4116197570323198730_n.jpg' },
-  { id: 36, cat: 'bebidas', nombre: 'Descartable 1/2 L', mesa: 4.50, llevar: 4.50, desc: 'Gaseosa de medio litro en envase descartable práctico.', img: 'https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcTiBFMz87E6PPiKlCuvS0qtmuDyGWGLIxJvccV3I3EDGpKA5BMnyvpO7_Y&s=10' },
+  { id: 36, cat: 'bebidas', nombre: 'Descartable 1/2 L', mesa: 5.00, llevar: 5.00, desc: 'Gaseosa de medio litro en envase descartable práctico.', img: 'https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcTiBFMz87E6PPiKlCuvS0qtmuDyGWGLIxJvccV3I3EDGpKA5BMnyvpO7_Y&s=10' },
   { id: 37, cat: 'bebidas', nombre: 'Gaseosa 1L', mesa: 7.00, llevar: 7.00, desc: 'Gaseosa de 1 Litro helada ideal para 2 o 3 personas.', img: 'https://bodegamiguelito.com/wp-content/uploads/2024/12/coca-cola-1L-retornable-1-scaled.jpg' },
   { id: 38, cat: 'bebidas', nombre: 'Gaseosa 1.5L', mesa: 9.00, llevar: 9.00, desc: 'Gaseosa grande de 1.5 Litros helada.', img: 'https://bodegamiguelito.com/wp-content/uploads/2024/12/7801610231517_1.webp' },
   { id: 39, cat: 'bebidas', nombre: 'Agua Personal', mesa: 2.00, llevar: 2.00, desc: 'Botella de agua mineral de 500ml sin gas.', img: 'https://wongfood.vtexassets.com/arquivos/ids/724665/113736002-01-4590.jpg?v=638621159557400000' },
@@ -67,7 +69,11 @@ const productos = [
   { id: 44, cat: 'extras', nombre: 'Pollo Frito', mesa: 8.00, llevar: 8.00, desc: 'Porción adicional de pollo broaster.', img: 'https://images.getrecipekit.com/20230327184729-CompactAF_ButtermilkFriedChicken.jpg?quality=90&' },
   { id: 45, cat: 'extras', nombre: 'Huevo Sancochado', mesa: 2.00, llevar: 2.00, desc: 'Huevo sancochado de gallina.', img: 'https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcSIph_hkc1_D5IiX8CS4wLvyk3dtq1dzQaqV3cspf1cByPkgOELWLjaFNOw&s=10' },
   { id: 46, cat: 'extras', nombre: 'Presa de Caldo', mesa: 6.00, llevar: 6.00, desc: 'Presa adicional de pollo suave para caldo.', img: 'https://emofly.b-cdn.net/hbd_exvhac6ayb3ZKT/width:2048/plain/https%3A%2F%2Fstorage.googleapis.com%2Ftakeapp%2Fmedia%2Fcm3i7zt2j00000cjh7rdzelwd.jpg' },
-  { id: 47, cat: 'extras', nombre: 'Chorizo Frito', mesa: 4.00, llevar: 4.00, desc: 'Porción de chorizo ahumado frito al wok.', img: 'https://i.blogs.es/3a13ea/chorizo-frito-arguinano/1200_630.jpeg' }
+  { id: 47, cat: 'extras', nombre: 'Chorizo Frito', mesa: 4.00, llevar: 4.00, desc: 'Porción de chorizo ahumado frito al wok.', img: 'https://i.blogs.es/3a13ea/chorizo-frito-arguinano/1200_630.jpeg' },
+  { id: 51, cat: 'extras', nombre: 'Mimpao Pequeño de Pollo', mesa: 2.50, llevar: 2.50, desc: 'Mimpao pequeño relleno de pollo.', img: 'https://images.unsplash.com/photo-1541696432-82c6da8ce7bf?q=80&w=400&auto=format&fit=crop' },
+  { id: 52, cat: 'extras', nombre: 'Mimpao Grande de Chancho', mesa: 5.00, llevar: 5.00, desc: 'Mimpao grande relleno de chancho.', img: 'https://images.unsplash.com/photo-1541696432-82c6da8ce7bf?q=80&w=400&auto=format&fit=crop' },
+  { id: 55, cat: 'extras', nombre: 'Tortilla de Huevo', mesa: 4.00, llevar: 4.00, desc: 'Porción de tortilla de huevo.', img: 'https://cadenaser.com/resizer/v2/4IP2ZGKZ5FBUBACTKMXQWXYYQY.jpg?auth=e2b8ad0529c7ef63cb6839e0e346719136f7152237cdf58f29c29c5891e8c357&quality=70&width=650&height=487&smart=true' },
+  { id: 56, cat: 'extras', nombre: 'Tortilla de Verduras', mesa: 5.00, llevar: 5.00, desc: 'Porción de tortilla de verduras.', img: 'https://images.unsplash.com/photo-1541696432-82c6da8ce7bf?q=80&w=400&auto=format&fit=crop' }
 ];
 
 function renderMenu() {
