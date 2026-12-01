@@ -35,9 +35,9 @@ const productos = [
   { id: 20, cat: 'chifa', nombre: 'Caldo con Huevo', mesa: 8.50, llevar: 8.50, desc: 'Sustancioso caldo de pollo caliente escalfado con huevo fresco.', img: 'https://images.unsplash.com/photo-1547592180-85f173990554?q=80&w=400&auto=format&fit=crop' },
   { id: 21, cat: 'chifa', nombre: 'Caldo con Presa', mesa: 12.00, llevar: 12.00, desc: 'Caldo concentrado reconfortante servido con una presa entera de pollo.', img: 'https://images.unsplash.com/photo-1547592180-85f173990554?q=80&w=400&auto=format&fit=crop' },
   { id: 22, cat: 'chifa', nombre: 'Mostrito', mesa: 16.50, llevar: 17.00, desc: 'Combinado contundente de arroz chaufa, papas fritas crocantes y pollo broaster.', img: 'https://images.unsplash.com/photo-1562967914-608f82629710?q=80&w=400&auto=format&fit=crop' },
-  { id: 23, cat: 'chifa', nombre: 'Broaster', mesa: 13.00, llevar: 13.00, desc: 'Presa de pollo crujiente estilo broaster servido con papas fritas amarrillas.', img: 'https://images.unsplash.com/photo-1562967914-608f82629710?q=80&w=400&auto=format&fit=crop' },
-  { id: 53, cat: 'chifa', nombre: 'Chaufa con Tortilla', mesa: 18.00, llevar: 18.00, desc: 'Arroz chaufa salteado al wok acompañado de tortilla.', img: 'https://images.unsplash.com/photo-1603133872878-684f208fb84b?q=80&w=400&auto=format&fit=crop' },
-  { id: 54, cat: 'chifa', nombre: 'Aeropuerto con Tortilla', mesa: 18.00, llevar: 18.00, desc: 'Aeropuerto salteado al wok acompañado de tortilla.', img: 'https://images.unsplash.com/photo-1512058564366-18510be2db19?q=80&w=400&auto=format&fit=crop' },
+  { id: 23, cat: 'chifa', nombre: 'Broaster', mesa: 13.00, llevar: 13.50, desc: 'Presa de pollo crujiente estilo broaster servido con papas fritas amarrillas.', img: 'https://images.unsplash.com/photo-1562967914-608f82629710?q=80&w=400&auto=format&fit=crop' },
+  { id: 53, cat: 'chifa', nombre: 'Chaufa con Tortilla', mesa: 18.00, llevar: 18.50, desc: 'Arroz chaufa salteado al wok acompañado de tortilla.', img: 'https://images.unsplash.com/photo-1603133872878-684f208fb84b?q=80&w=400&auto=format&fit=crop' },
+  { id: 54, cat: 'chifa', nombre: 'Aeropuerto con Tortilla', mesa: 18.00, llevar: 18.50, desc: 'Aeropuerto salteado al wok acompañado de tortilla.', img: 'https://images.unsplash.com/photo-1512058564366-18510be2db19?q=80&w=400&auto=format&fit=crop' },
 
   // 2. COMPARTIDOS
   { id: 24, cat: 'compartir', nombre: 'Chaufa de Pollo (Compartir)', mesa: 20.00, llevar: 20.00, desc: 'Porción familiar de arroz chaufa con abundante pollo y tortilla de huevo.', img: 'https://images.unsplash.com/photo-1603133872878-684f208fb84b?q=80&w=400&auto=format&fit=crop' },
@@ -62,6 +62,7 @@ const productos = [
   { id: 39, cat: 'bebidas', nombre: 'Agua Personal', mesa: 2.00, llevar: 2.00, desc: 'Botella de agua mineral de 500ml sin gas.', img: 'https://wongfood.vtexassets.com/arquivos/ids/724665/113736002-01-4590.jpg?v=638621159557400000' },
   { id: 40, cat: 'bebidas', nombre: 'Guaraná Personal', mesa: 2.50, llevar: 2.50, desc: 'Lata o botella de Guaraná helada personal.', img: 'https://plazavea.vteximg.com.br/arquivos/ids/6760540-450-450/20171726.jpg?v=637805496954900000' },
   { id: 41, cat: 'bebidas', nombre: 'Sporade', mesa: 3.00, llevar: 3.00, desc: 'Bebida rehidratante Sporade helada.', img: 'https://dojiw2m9tvv09.cloudfront.net/53648/product/X_sintitulo5393.png?77&t=1779419926' },
+  { id: 71, cat: 'bebidas', nombre: 'Oro 1L', mesa: 4.50, llevar: 4.50, desc: 'Gaseosa Oro de 1 Litro bien helada.', img: 'https://bodegamiguelito.com/wp-content/uploads/2024/12/coca-cola-1L-retornable-1-scaled.jpg' },
 
   // 4. EXTRAS
   { id: 42, cat: 'extras', nombre: 'Huevo Frito', mesa: 2.00, llevar: 2.00, desc: 'Huevo de gallina frito con yema blanda o bien cocida.', img: 'https://cadenaser.com/resizer/v2/4IP2ZGKZ5FBUBACTKMXQWXYYQY.jpg?auth=e2b8ad0529c7ef63cb6839e0e346719136f7152237cdf58f29c29c5891e8c357&quality=70&width=650&height=487&smart=true' },
@@ -70,12 +71,29 @@ const productos = [
   { id: 45, cat: 'extras', nombre: 'Huevo Sancochado', mesa: 2.00, llevar: 2.00, desc: 'Huevo sancochado de gallina.', img: 'https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcSIph_hkc1_D5IiX8CS4wLvyk3dtq1dzQaqV3cspf1cByPkgOELWLjaFNOw&s=10' },
   { id: 46, cat: 'extras', nombre: 'Presa de Caldo', mesa: 6.00, llevar: 6.00, desc: 'Presa adicional de pollo suave para caldo.', img: 'https://emofly.b-cdn.net/hbd_exvhac6ayb3ZKT/width:2048/plain/https%3A%2F%2Fstorage.googleapis.com%2Ftakeapp%2Fmedia%2Fcm3i7zt2j00000cjh7rdzelwd.jpg' },
   { id: 47, cat: 'extras', nombre: 'Chorizo Frito', mesa: 4.00, llevar: 4.00, desc: 'Porción de chorizo ahumado frito al wok.', img: 'https://i.blogs.es/3a13ea/chorizo-frito-arguinano/1200_630.jpeg' },
-  { id: 51, cat: 'extras', nombre: 'Mimpao Pequeño de Pollo', mesa: 2.50, llevar: 2.50, desc: 'Mimpao pequeño relleno de pollo.', img: 'https://images.unsplash.com/photo-1541696432-82c6da8ce7bf?q=80&w=400&auto=format&fit=crop' },
+  { id: 51, cat: 'extras', nombre: 'Mimpao Pequeño de Pollo', mesa: 3.00, llevar: 3.00, desc: 'Mimpao pequeño relleno de pollo.', img: 'https://images.unsplash.com/photo-1541696432-82c6da8ce7bf?q=80&w=400&auto=format&fit=crop' },
   { id: 52, cat: 'extras', nombre: 'Mimpao Grande de Chancho', mesa: 5.00, llevar: 5.00, desc: 'Mimpao grande relleno de chancho.', img: 'https://images.unsplash.com/photo-1541696432-82c6da8ce7bf?q=80&w=400&auto=format&fit=crop' },
   { id: 55, cat: 'extras', nombre: 'Tortilla de Huevo', mesa: 4.00, llevar: 4.00, desc: 'Porción de tortilla de huevo.', img: 'https://cadenaser.com/resizer/v2/4IP2ZGKZ5FBUBACTKMXQWXYYQY.jpg?auth=e2b8ad0529c7ef63cb6839e0e346719136f7152237cdf58f29c29c5891e8c357&quality=70&width=650&height=487&smart=true' },
-  { id: 56, cat: 'extras', nombre: 'Tortilla de Verduras', mesa: 5.00, llevar: 5.00, desc: 'Porción de tortilla de verduras.', img: 'https://images.unsplash.com/photo-1541696432-82c6da8ce7bf?q=80&w=400&auto=format&fit=crop' }
-];
+  { id: 56, cat: 'extras', nombre: 'Tortilla de Verduras', mesa: 5.00, llevar: 5.00, desc: 'Porción de tortilla de verduras.', img: 'https://images.unsplash.com/photo-1541696432-82c6da8ce7bf?q=80&w=400&auto=format&fit=crop' },
+  { id: 65, cat: 'extras', nombre: '2 Mimpaos Pequeños de Pollo', mesa: 5.00, llevar: 5.00, desc: 'Dos mimpaos pequeños rellenos de pollo.', img: 'https://images.unsplash.com/photo-1541696432-82c6da8ce7bf?q=80&w=400&auto=format&fit=crop' },
 
+  // 5. ESPECIALES
+  { id: 66, cat: 'especiales', nombre: 'Chaufa Especial', mesa: 18.00, llevar: 18.50, desc: 'Chaufa especial salteado al wok.', img: 'https://cdn.blog.paulinacocina.net/wp-content/uploads/2021/12/arroz-chaufa-peruano-receta.jpg' },
+  { id: 67, cat: 'especiales', nombre: 'Aeropuerto Especial', mesa: 18.00, llevar: 18.50, desc: 'Aeropuerto especial salteado al wok.', img: 'https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcRJawZvEG8_kKwAvSzH9p949H4oUV6W0dJA4qBX4wd9-h2v5uq_CZ7p4VKB&s=10' },
+  { id: 68, cat: 'especiales', nombre: 'Amazónico Especial', mesa: 20.50, llevar: 21.00, desc: 'Amazónico especial salteado al wok.', img: 'https://thumbs.dreamstime.com/b/gastronom%C3%ADa-de-la-selva-peruana-arroz-chaufa-cecina-chino-con-en-un-plato-217503353.jpg' },
+  { id: 69, cat: 'especiales', nombre: 'Combinado Especial', mesa: 20.50, llevar: 21.00, desc: 'Combinado especial salteado al wok.', img: 'https://www.barcidda.pe/wp-content/uploads/2025/03/ThumbComi.jpg' },
+  { id: 70, cat: 'especiales', nombre: 'Aeropuerto Amazónico Especial', mesa: 20.50, llevar: 21.00, desc: 'Aeropuerto amazónico especial salteado al wok.', img: 'https://images.unsplash.com/photo-1512058564366-18510be2db19?q=80&w=400&auto=format&fit=crop' },
+
+  // 6. COMBOS
+  { id: 57, cat: 'combos', nombre: 'Combo Lonche Wok', mesa: 6.00, llevar: 6.50, desc: '1 Mimpao pequeño de pollo + 1 Gaseosa Oro 1L.', img: 'https://images.unsplash.com/photo-1541696432-82c6da8ce7bf?q=80&w=400&auto=format&fit=crop' },
+  { id: 58, cat: 'combos', nombre: 'Dúo Mimpao + Oro 1L', mesa: 8.50, llevar: 9.00, desc: '2 Mimpaos pequeños de pollo + 1 Gaseosa Oro 1L.', img: 'https://images.unsplash.com/photo-1541696432-82c6da8ce7bf?q=80&w=400&auto=format&fit=crop' },
+  { id: 59, cat: 'combos', nombre: 'Combo Chaufa + Caldo', mesa: 25.00, llevar: 25.50, desc: '1 Chaufa de Pollo + 1 tazón de Caldo solo + 1 Gaseosa Oro 1L.', img: 'https://cdn.blog.paulinacocina.net/wp-content/uploads/2021/12/arroz-chaufa-peruano-receta.jpg' },
+  { id: 60, cat: 'combos', nombre: 'Combo Pollo Saltado + Caldo', mesa: 26.00, llevar: 26.50, desc: '1 Pollo Saltado + 1 tazón de Caldo solo + 1 Gaseosa Oro 1L.', img: 'https://images.unsplash.com/photo-1585032226651-759b368d7246?q=80&w=400&auto=format&fit=crop' },
+  { id: 61, cat: 'combos', nombre: 'Combo Amazónico / Mostrito Power', mesa: 22.50, llevar: 23.00, desc: '1 Amazónico o Mostrito + 1 Mimpao pequeño + 1 Gaseosa Oro 1L.', img: 'https://images.unsplash.com/photo-1512058564366-18510be2db19?q=80&w=400&auto=format&fit=crop' },
+  { id: 62, cat: 'combos', nombre: 'Dúo Chifa Oro', mesa: 26.50, llevar: 27.00, desc: 'Base de Chaufa + mitad Tipakay + mitad Chijaukay + 1 Gaseosa Oro 1L.', img: 'https://www.kioninternacional.com/wp-content/uploads/2025/01/chijaukaychaufa.jpg' },
+  { id: 63, cat: 'combos', nombre: 'Combo Compartido Oro', mesa: 26.00, llevar: 26.50, desc: '1 Compartido a elección + 1 Mimpao pequeño + 1 Gaseosa Oro 1L.', img: 'https://images.unsplash.com/photo-1603133872878-684f208fb84b?q=80&w=400&auto=format&fit=crop' },
+  { id: 64, cat: 'combos', nombre: 'Combo Clásico Chaufa + Sopa Wantán', mesa: 25.00, llevar: 25.50, desc: '1 Chaufa de Pollo + 1 Sopa Wantán + 1 Gaseosa Oro 1L.', img: 'https://images.unsplash.com/photo-1547592180-85f173990554?q=80&w=400&auto=format&fit=crop' }
+];
 function renderMenu() {
   const contenedor = document.getElementById('contenedor-menu');
   if (!contenedor) return;
