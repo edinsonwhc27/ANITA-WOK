@@ -360,6 +360,46 @@ function enviarComanda() {
   actualizarResumenHTML();
 }
 
+let graficoPlatosDia = null;
+
+function renderizarGraficoPlatos(conteoPlatos) {
+  const canvas = document.getElementById('chartPlatosTop');
+  if (!canvas || typeof Chart === 'undefined') return;
+
+  if (graficoPlatosDia) {
+    graficoPlatosDia.destroy();
+  }
+
+  const etiquetas = Object.keys(conteoPlatos).sort((a, b) => conteoPlatos[b] - conteoPlatos[a]);
+  const cantidades = etiquetas.map(nombre => conteoPlatos[nombre]);
+
+  graficoPlatosDia = new Chart(canvas.getContext('2d'), {
+    type: 'bar',
+    data: {
+      labels: etiquetas,
+      datasets: [{
+        label: 'Cantidad pedida',
+        data: cantidades,
+        backgroundColor: '#be123c',
+        borderRadius: 6
+      }]
+    },
+    options: {
+      responsive: true,
+      maintainAspectRatio: false,
+      plugins: {
+        legend: { display: false }
+      },
+      scales: {
+        y: {
+          beginAtZero: true,
+          ticks: { stepSize: 1 }
+        }
+      }
+    }
+  });
+}
+
 function cerrarCaja() {
   const modalElem = document.getElementById('modalCaja');
   const cuerpoModal = document.getElementById('cuerpo-modal-caja');
@@ -458,44 +498,8 @@ function cerrarCaja() {
   }
 }
 
-let graficoPlatosDia = null;
-
-function renderizarGraficoPlatos(conteoPlatos) {
-  const canvas = document.getElementById('chartPlatosTop');
-  if (!canvas || typeof Chart === 'undefined') return;
-
-  if (graficoPlatosDia) {
-    graficoPlatosDia.destroy();
-  }
-
-  const etiquetas = Object.keys(conteoPlatos).sort((a, b) => conteoPlatos[b] - conteoPlatos[a]);
-  const cantidades = etiquetas.map(nombre => conteoPlatos[nombre]);
-
-  graficoPlatosDia = new Chart(canvas.getContext('2d'), {
-    type: 'bar',
-    data: {
-      labels: etiquetas,
-      datasets: [{
-        label: 'Cantidad pedida',
-        data: cantidades,
-        backgroundColor: '#be123c',
-        borderRadius: 6
-      }]
-    },
-    options: {
-      responsive: true,
-      maintainAspectRatio: false,
-      plugins: {
-        legend: { display: false }
-      },
-      scales: {
-        y: {
-          beginAtZero: true,
-          ticks: { stepSize: 1 }
-        }
-      }
-    }
-  });
+function abrirModalCierreCaja() {
+  cerrarCaja();
 }
 
 function obtenerNombreModalidad(mesa) {
