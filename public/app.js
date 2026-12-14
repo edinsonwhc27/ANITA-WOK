@@ -365,52 +365,63 @@ function cerrarCaja() {
   const cuerpoModal = document.getElementById('cuerpo-modal-caja');
   if (!modalElem || !cuerpoModal) return;
 
-  if (historialVentas.length === 0) {
+  if (!Array.isArray(historialVentas) || historialVentas.length === 0) {
     cuerpoModal.innerHTML = '<p class="text-muted text-center py-3 mb-0">No se registran ventas en el turno actual.</p>';
   } else {
-    let totalGeneral = 0;
+    let totalVendidoDia = 0;
+    let ingresoNetoDelivery = 0;
     let porMetodo = { Efectivo: 0, Yape: 0, Plin: 0, Tarjeta: 0 };
-
-    let tablaHTML = `
-      <div class="table-responsive">
-        <table class="table table-sm table-striped align-middle" style="font-size:0.85rem;">
-          <thead class="table-dark">
-            <tr>
-              <th>ID</th>
-              <th>Hora</th>
-              <th>Mesa/Tipo</th>
-              <th>Método</th>
-              <th>Ítems</th>
-              <th class="text-end">Total</th>
-            </tr>
-          </thead>
-          <tbody>
-    `;
+    let conteoPlatos = {};
 
     historialVentas.forEach(v => {
-      totalGeneral += v.total;
-      porMetodo[v.metodoPago] = (porMetodo[v.metodoPago] || 0) + v.total;
+      const total = Number(v.total || 0);
+      const delivery = Number(v.recargoDelivery || 0);
 
-      const resumenItems = v.items.map(i => `${i.cantidad}x ${i.nombre}`).join(', ');
+      totalVendidoDia += total;
+      ingresoNetoDelivery += delivery;
+      porMetodo[v.metodoPago] = (porMetodo[v.metodoPago] || 0) + total;
 
-      tablaHTML += `
-        <tr>
-          <td><span class="fw-bold">#${v.id}</span></td>
-          <td>${v.hora || v.fecha}</td>
-          <td><span class="badge bg-secondary">${v.mesa}</span></td>
-          <td><span class="badge bg-info text-dark">${v.metodoPago}</span></td>
-          <td>${resumenItems}</td>
-          <td class="text-end fw-bold">S/ ${v.total.toFixed(2)}</td>
-        </tr>
-      `;
+      (v.items || []).forEach(i => {
+        const nombrePlato = i.nombre || 'Producto';
+        const cant = Number(i.cantidad || 1);
+        conteoPlatos[nombrePlato] = (conteoPlatos[nombrePlato] || 0) + cant;
+      });
     });
 
-    tablaHTML += `
-          </tbody>
-        </table>
+    const platosOrdenados = Object.keys(conteoPlatos).sort((a, b) => conteoPlatos[b] - conteoPlatos[a]);
+    const platoEstrella = platosOrdenados[0] ? `${platosOrdenados[0]} (${conteoPlatos[platosOrdenados[0]]})` : '-';
+
+    cuerpoModal.innerHTML = `
+      <div class="row g-3 mb-3">
+        <div class="col-md-4">
+          <div class="p-3 bg-light rounded border text-center">
+            <span class="text-muted small fw-bold text-uppercase d-block mb-1">Total Vendido Hoy</span>
+            <h4 class="fw-bold text-success mb-0" id="stat-total-dinero">S/ ${totalVendidoDia.toFixed(2)}</h4>
+          </div>
+        </div>
+        <div class="col-md-4">
+          <div class="p-3 bg-light rounded border text-center">
+            <span class="text-muted small fw-bold text-uppercase d-block mb-1">Ingreso Neto Delivery</span>
+            <h4 class="fw-bold text-primary mb-0" id="stat-ingreso-delivery">S/ ${ingresoNetoDelivery.toFixed(2)}</h4>
+          </div>
+        </div>
+        <div class="col-md-4">
+          <div class="p-3 bg-light rounded border text-center">
+            <span class="text-muted small fw-bold text-uppercase d-block mb-1">Pedidos / Plato Top</span>
+            <div class="fw-bold text-dark small" id="stat-total-pedidos">${historialVentas.length} pedidos</div>
+            <div class="fw-bold text-danger small text-truncate" id="stat-plato-top">${platoEstrella}</div>
+          </div>
+        </div>
       </div>
 
-      <div class="row g-2 mt-2 pt-2 border-top">
+      <div class="border rounded p-3 mb-3 bg-white">
+        <h6 class="fw-bold text-secondary mb-2"><i class="fa-solid fa-chart-bar me-2 text-danger"></i>Platos Más Pedidos del Día</h6>
+        <div style="position: relative; height: 230px;">
+          <canvas id="chartPlatosTop"></canvas>
+        </div>
+      </div>
+
+      <div class="row g-2 pt-2 border-top">
         <div class="col-6 col-md-3">
           <div class="p-2 bg-light rounded text-center border">
             <small class="text-muted d-block">Efectivo</small>
@@ -436,55 +447,150 @@ function cerrarCaja() {
           </div>
         </div>
       </div>
-
-      <div class="alert alert-danger mt-3 mb-0 d-flex justify-content-between align-items-center">
-        <strong class="h6 mb-0">TOTAL VENTAS TURNO:</strong>
-        <strong class="h5 mb-0">S/ ${totalGeneral.toFixed(2)}</strong>
-      </div>
     `;
 
-    cuerpoModal.innerHTML = tablaHTML;
+    renderizarGraficoPlatos(conteoPlatos);
   }
 
-  const modal = new bootstrap.Modal(modalElem);
-  modal.show();
+  if (typeof bootstrap !== 'undefined') {
+    const modal = bootstrap.Modal.getOrCreateInstance(modalElem);
+    modal.show();
+  }
 }
 
-// EXPORTACIÓN EN CSV (NATIVO EXCEL SIN AVISOS DE SEGURIDAD)
+let graficoPlatosDia = null;
+
+function renderizarGraficoPlatos(conteoPlatos) {
+  const canvas = document.getElementById('chartPlatosTop');
+  if (!canvas || typeof Chart === 'undefined') return;
+
+  if (graficoPlatosDia) {
+    graficoPlatosDia.destroy();
+  }
+
+  const etiquetas = Object.keys(conteoPlatos).sort((a, b) => conteoPlatos[b] - conteoPlatos[a]);
+  const cantidades = etiquetas.map(nombre => conteoPlatos[nombre]);
+
+  graficoPlatosDia = new Chart(canvas.getContext('2d'), {
+    type: 'bar',
+    data: {
+      labels: etiquetas,
+      datasets: [{
+        label: 'Cantidad pedida',
+        data: cantidades,
+        backgroundColor: '#be123c',
+        borderRadius: 6
+      }]
+    },
+    options: {
+      responsive: true,
+      maintainAspectRatio: false,
+      plugins: {
+        legend: { display: false }
+      },
+      scales: {
+        y: {
+          beginAtZero: true,
+          ticks: { stepSize: 1 }
+        }
+      }
+    }
+  });
+}
+
+function obtenerNombreModalidad(mesa) {
+  if (!mesa) return 'Mesa';
+  if (mesa === 'Delivery') return 'Delivery';
+  if (mesa === 'Llevar' || mesa === 'Para Llevar') return 'Para Llevar';
+  return mesa;
+}
+
+// EXPORTACIÓN EN EXCEL (.xlsx) CON DETALLE COMPLETO E INGRESO NETO DELIVERY
 function descargarExcelVentas() {
-  if (historialVentas.length === 0) {
+  if (!Array.isArray(historialVentas) || historialVentas.length === 0) {
     alert('No hay ventas registradas para exportar.');
     return;
   }
 
-  let lineas = [];
-  lineas.push("ID Comanda;Hora;Ubicacion;Metodo de Pago;Pedidos;Delivery;Total del Pedido");
+  let totalVendidoDia = 0;
+  let ingresoNetoDelivery = 0;
+  const filasDetalle = [];
 
-  let sumaTotalDia = 0;
+  historialVentas.forEach((v, index) => {
+    const totalPedido = Number(v.total || 0);
+    const delivery = Number(v.recargoDelivery || 0);
 
-  historialVentas.forEach((v) => {
-    const listaPedidos = v.items.map(i => {
-      let detalle = `${i.cantidad}x ${i.nombre}`;
-      if (i.observacion) detalle += ` (${i.observacion})`;
-      return detalle;
-    }).join(' + ').replace(/;/g, ',');
+    totalVendidoDia += totalPedido;
+    ingresoNetoDelivery += delivery;
 
-    const delivery = (v.recargoDelivery || 0).toFixed(2);
-    const totalPedido = v.total.toFixed(2);
-    sumaTotalDia += v.total;
+    const detallePlatos = (v.items || []).map(i => {
+      const obs = i.observacion ? ` (${i.observacion})` : '';
+      return `${i.cantidad}x ${i.nombre}${obs}`;
+    }).join(' + ');
 
-    lineas.push(`#${v.id};"${v.hora || v.fecha}";"${v.mesa}";"${v.metodoPago}";"${listaPedidos}";"S/ ${delivery}";"S/ ${totalPedido}"`);
+    filasDetalle.push({
+      'N° Pedido': `#${v.id || String(index + 1).padStart(6, '0')}`,
+      'Fecha': v.fecha || new Date().toLocaleDateString(),
+      'Hora': v.hora || '',
+      'Modalidad': obtenerNombreModalidad(v.mesa),
+      'Platos': detallePlatos,
+      'Método de Pago': v.metodoPago || 'Efectivo',
+      'Delivery (S/)': Number(delivery.toFixed(2)),
+      'Total Pedido (S/)': Number(totalPedido.toFixed(2))
+    });
   });
 
-  lineas.push(`"";"";"";"";"TOTAL DIA:";"";"S/ ${sumaTotalDia.toFixed(2)}"`);
+  filasDetalle.push({
+    'N° Pedido': '',
+    'Fecha': '',
+    'Hora': '',
+    'Modalidad': '',
+    'Platos': 'TOTAL VENDIDO EN EL DÍA',
+    'Método de Pago': '',
+    'Delivery (S/)': Number(ingresoNetoDelivery.toFixed(2)),
+    'Total Pedido (S/)': Number(totalVendidoDia.toFixed(2))
+  });
 
-  const contenidoCSV = "\uFEFF" + lineas.join("\n");
+  if (typeof XLSX !== 'undefined') {
+    const resumenDia = [
+      { 'Concepto': 'Fecha de Cierre', 'Monto / Dato': new Date().toLocaleString() },
+      { 'Concepto': 'Total Vendido en el Día', 'Monto / Dato': `S/ ${totalVendidoDia.toFixed(2)}` },
+      { 'Concepto': 'Ingreso Neto Delivery Diario', 'Monto / Dato': `S/ ${ingresoNetoDelivery.toFixed(2)}` },
+      { 'Concepto': 'Total de Pedidos', 'Monto / Dato': historialVentas.length }
+    ];
+
+    const wb = XLSX.utils.book_new();
+    const wsDetalle = XLSX.utils.json_to_sheet(filasDetalle);
+    const wsResumen = XLSX.utils.json_to_sheet(resumenDia);
+
+    XLSX.utils.book_append_sheet(wb, wsDetalle, 'Detalle del Día');
+    XLSX.utils.book_append_sheet(wb, wsResumen, 'Resumen y Delivery');
+
+    XLSX.writeFile(wb, `Reporte_Ventas_${new Date().toISOString().slice(0, 10)}.xlsx`);
+    return;
+  }
+
+  let lineas = [];
+  lineas.push('N° Pedido;Fecha;Hora;Modalidad;Platos;Metodo de Pago;Delivery;Total del Pedido');
+  historialVentas.forEach((v, index) => {
+    const detallePlatos = (v.items || []).map(i => {
+      const obs = i.observacion ? ` (${i.observacion})` : '';
+      return `${i.cantidad}x ${i.nombre}${obs}`;
+    }).join(' + ').replace(/;/g, ',');
+
+    const delivery = Number(v.recargoDelivery || 0).toFixed(2);
+    const totalPedido = Number(v.total || 0).toFixed(2);
+    lineas.push(`#${v.id || String(index + 1).padStart(6, '0')};"${v.fecha || ''}";"${v.hora || ''}";"${obtenerNombreModalidad(v.mesa)}";"${detallePlatos}";"${v.metodoPago || 'Efectivo'}";"S/ ${delivery}";"S/ ${totalPedido}"`);
+  });
+  lineas.push(`"";"";"";"";"TOTAL VENDIDO EN EL DÍA";"";"S/ ${ingresoNetoDelivery.toFixed(2)}";"S/ ${totalVendidoDia.toFixed(2)}"`);
+  lineas.push(`"";"";"";"";"INGRESO NETO DELIVERY DIARIO";"";"S/ ${ingresoNetoDelivery.toFixed(2)}";""`);
+
+  const contenidoCSV = '\uFEFF' + lineas.join('\n');
   const blob = new Blob([contenidoCSV], { type: 'text/csv;charset=utf-8;' });
-  
   const url = URL.createObjectURL(blob);
-  const link = document.createElement("a");
-  link.setAttribute("href", url);
-  link.setAttribute("download", `Reporte_Ventas_${new Date().toISOString().slice(0,10)}.csv`);
+  const link = document.createElement('a');
+  link.setAttribute('href', url);
+  link.setAttribute('download', `Reporte_Ventas_${new Date().toISOString().slice(0, 10)}.csv`);
   document.body.appendChild(link);
   link.click();
   document.body.removeChild(link);
